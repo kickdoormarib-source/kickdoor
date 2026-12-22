@@ -521,6 +521,40 @@ const DEFSONG='more-than-a-menace-2.mp3',DEFNAME='“More Than a Menace 2” by 
 const song=new Audio(DEFSONG);song.loop=true;song.preload='auto';song.volume=.8;
 let muted=false;
 const PL=[{src:DEFSONG,name:DEFNAME}];CHARS.forEach(c=>{if(c.song&&!PL.some(p=>p.src===c.song))PL.push({src:c.song,name:c.songName||c.name})});
+/* extra arcade songs: [file, title, artist if not Mari]. Add a line here to add a song. */
+const EXTRA=[
+ ["high-key.mp3", "High Key"],
+ ["spidaa.mp3", "SPIDAA"],
+ ["lonely.mp3", "Lonely"],
+ ["puppet.mp3", "Puppet"],
+ ["rivals.mp3", "Rivals"],
+ ["blue-money.mp3", "Blue Money"],
+ ["like-mike.mp3", "Like Mike"],
+ ["one-piece.mp3", "One Piece"],
+ ["thundercat.mp3", "Thundercat"],
+ ["shake-back.mp3", "Shake Back"],
+ ["dr-strange.mp3", "Dr. Strange", "50Wop feat. Mari the Menace"],
+ ["potty.mp3", "Potty"],
+ ["boom.mp3", "Boom"],
+ ["handsfree.m4a", "Handsfree"],
+ ["anita.m4a", "Anita"],
+ ["pop-outt.m4a", "Pop Outt"],
+ ["cant-kick.m4a", "Can’t Kick"],
+ ["pissed-off.mp3", "Pissed Off"],
+ ["blood-debts.mp3", "Blood Debts"],
+ ["g33kdup.mp3", "G33KDUP"],
+ ["uninvited.mp3", "Uninvited"],
+ ["whats-the-word-feat-workhorse.m4a", "Whats the Word (feat. Workhorse)"],
+ ["fool-me-once.mp3", "Fool Me Once"],
+ ["shortest-bus.mp3", "Shortest Bus"],
+ ["get-around.m4a", "Get Around"],
+ ["thinkin-bout-you.m4a", "Thinkin Bout You"],
+ ["cant-deny.m4a", "Can’t Deny"],
+ ["sandbox.m4a", "Sandbox"],
+ ["intentions.mp3", "Intentions"],
+ ["trust-me.mp3", "Trust Me"]
+];
+EXTRA.forEach(([src,t,by])=>PL.push({src,name:'“'+t+'” by '+(by||'Mari the Menace')}));
 let sOvr=-1;const curSong=()=>sOvr>=0?PL[sOvr]:{src:CHARS[ci].song||DEFSONG,name:CHARS[ci].songName||DEFNAME};
 function setSnd(){const n=curSong().name,el=$('#sndline'),np=$('#np');if(el)el.textContent='Soundtrack: '+n+'.';if(np)np.textContent='Now playing: '+n}
 function beat(on){if(!on||muted){song.pause();return}const want=curSong().src;if(decodeURIComponent(song.src.split('/').pop())!==want){song.src=want;song.load()}song.play().catch(()=>toast('Tap Sound on to hear the song.'))}
