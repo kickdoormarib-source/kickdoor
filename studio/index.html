@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Kick Door Studio</title>
+<meta name="description" content="Record over a beat in your browser with Kick Door Studio.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../icon-192.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600&family=Permanent+Marker&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="studio.css">
+</head>
+<body>
+<header>
+  <a class="emblem" href="../" title="Back to Kick Door"><img src="emblem.png" alt="Kick Door home"></a>
+  <div class="song">
+    <input id="songName" aria-label="Song name" maxlength="60" spellcheck="false">
+    <span id="saveState">Saved on this device</span>
+  </div>
+  <div class="transport">
+    <button id="toStart" class="round" title="Go to start (Enter)" aria-label="Go to start"><svg viewBox="0 0 20 20"><path d="M4 4h2.5v12H4zM16 4v12L7.5 10z"/></svg></button>
+    <button id="stop" class="round" title="Stop" aria-label="Stop"><svg viewBox="0 0 20 20"><path d="M5 5h10v10H5z"/></svg></button>
+    <button id="play" class="round" title="Play or stop (Space)" aria-label="Play"><svg viewBox="0 0 20 20"><path d="M6 4l11 6-11 6z"/></svg></button>
+    <button id="record" class="round rec" title="Record (R)" aria-label="Record"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="6"/></svg></button>
+    <div class="lcd"><b id="posBars">1.1</b><span id="posTime">0:00.0</span></div>
+    <label class="bpm"><input id="bpm" type="number" min="40" max="240" inputmode="numeric"> BPM</label>
+    <button id="tap">TAP</button>
+    <button id="click">CLICK</button>
+    <button id="countIn">COUNT-IN</button>
+    <button id="loop" title="Loop (L)">LOOP</button>
+    <button id="punch">PUNCH</button>
+  </div>
+  <div class="bar">
+    <button class="tab" data-view="tracks">TRACKS</button>
+    <button class="tab" data-view="mixer" title="Tracks or Mixer (F3)">MIXER</button>
+    <button id="undo">UNDO</button>
+    <button id="redo">REDO</button>
+    <span class="grow"></span>
+    <button id="loadBeat">LOAD BEAT</button>
+    <button id="hear">HEAR YOURSELF</button>
+    <button id="setup">AUDIO SETUP</button>
+    <button id="help" title="Shortcuts (?)">?</button>
+    <button id="feedback">FEEDBACK</button>
+    <button id="export" class="solid">EXPORT</button>
+  </div>
+</header>
+
+<main>
+  <section id="tracksView">
+    <div class="tools">
+      <h2>Tracks</h2>
+      <button id="addTrack">+ TRACK</button>
+      <button id="split" title="Split at the playhead (S)">SPLIT</button>
+      <button id="snap">SNAP</button>
+      <select id="snapMode" aria-label="Snap to"><option value="beat">Beat</option><option value="bar">Bar</option></select>
+      <button id="addMarker">+ MARKER</button>
+      <button id="follow" class="on">FOLLOW</button>
+      <button id="zoomOut" aria-label="Zoom out">−</button>
+      <button id="zoomIn" aria-label="Zoom in">+</button>
+      <button id="fit">FIT</button>
+      <span id="clipTools" hidden>
+        <label>CLIP GAIN <input id="clipGain" type="range" min="-24" max="12" step="0.5"></label>
+        <output id="clipGainOut"></output>
+        <button id="deleteClip">DELETE</button>
+      </span>
+    </div>
+    <div id="timeline">
+      <div class="rulerRow"><div class="corner"></div><canvas id="ruler" title="Click to move. Drag along the bottom to set the loop and punch range."></canvas></div>
+      <div id="rows"></div>
+      <div id="playhead"></div>
+    </div>
+    <input id="hscroll" type="range" min="0" value="0" step="any" aria-label="Scroll along the song">
+  </section>
+
+  <section id="mixerView" hidden>
+    <div class="tools"><h2>Mixer</h2><button id="addTrack2">+ TRACK</button></div>
+    <div id="strips"></div>
+  </section>
+</main>
+
+<footer><span id="status" role="status"></span><span id="device"></span></footer>
+
+<dialog id="dialog"></dialog>
+<input id="file" type="file" accept="audio/*,.wav,.mp3,.m4a,.aif,.aiff" hidden>
+<script type="module" src="ui.js"></script>
+</body>
+</html>
