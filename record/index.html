@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kick Door Studio: record in your browser</title>
+<meta name="description" content="Free studio in your browser from Kick Door: load a beat, record your vocals, tune them with Kick Tune, mix and download.">
+<link rel="icon" href="emblem.png">
+<link rel="stylesheet" href="studio.css">
+</head>
+<body>
+<header class="top">
+  <a href="../" class="home"><img src="emblem.png" alt="Kick Door home"></a>
+  <h1><img src="title.svg" alt="Kick Door Studio"></h1>
+  <div class="actions">
+    <label class="btn" tabindex="0" id="beatLabel">Load beat<input type="file" id="beatFile" accept="audio/*,.mp3,.wav,.m4a" hidden></label>
+    <button type="button" id="exportBtn">Download song</button>
+    <button type="button" id="newBtn" class="quiet">New song</button>
+  </div>
+</header>
+
+<div class="bar">
+  <button type="button" id="rec" class="rec" aria-pressed="false"><i></i><span>Record</span></button>
+  <button type="button" id="play">▶ Play</button>
+  <button type="button" id="rtz" aria-label="Back to the start">⏮</button>
+  <output id="time">0:00.0</output>
+  <label>BPM <input type="number" id="bpm" min="50" max="220" value="140" inputmode="numeric"></label>
+  <button type="button" id="tap">Tap</button>
+  <button type="button" id="click" class="chip" aria-pressed="false">Click</button>
+  <button type="button" id="countin" class="chip" aria-pressed="true">Count-in</button>
+  <label>Key <select id="tonic" aria-label="Key"></select><select id="mode" aria-label="Scale"><option value="minor">minor</option><option value="major">major</option><option value="chromatic">all notes</option></select></label>
+</div>
+
+<div class="bar mic">
+  <button type="button" id="micBtn" class="chip" aria-pressed="false">Turn on mic</button>
+  <select id="devices" aria-label="Which mic" hidden></select>
+  <div class="meter" aria-hidden="true"><i id="level"></i></div>
+  <button type="button" id="monitor" class="chip" aria-pressed="false">Hear yourself</button>
+  <label title="If your takes land late, slide right. If early, slide left.">Sync <input type="range" id="sync" min="-250" max="250" step="5" value="0"> <output id="syncOut">0 ms</output></label>
+</div>
+
+<p id="hint" role="status">Load a beat, put on headphones, press record.</p>
+
+<main id="tracks"></main>
+<div class="add"><button type="button" id="addTrack">+ Vocal track</button></div>
+
+<footer>
+  <p>Your beat and takes stay on this device. Nothing is uploaded.</p>
+  <p><a href="../#software">Get the Mac app</a> <a href="../christmas/">Free plug-ins</a> <a href="../">kickdoor.biz</a></p>
+</footer>
+<script src="dsp.js"></script>
+<script src="plugins.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
