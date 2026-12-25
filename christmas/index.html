@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Merry Christmas from Kick Door</title><style>
+:root{--red:#ff1414;--bone:#EEEBE4}*{box-sizing:border-box;margin:0;padding:0}
+body{background:radial-gradient(ellipse at 50% 0,#2a0606,#000 60%);background-color:#000;color:var(--bone);font:17px/1.55 Arial,Helvetica,sans-serif}
+main{max-width:1040px;margin:0 auto;padding:0 22px}
+.lights{display:flex;justify-content:space-between;padding:6px 8px 0;border-top:2px solid #2c2c2c}
+.lights i{width:10px;height:15px;border-radius:50%;background:var(--red);box-shadow:0 0 12px 3px var(--red);animation:blink 2.4s ease-in-out infinite}
+.lights i:nth-child(even){background:#fff;box-shadow:0 0 12px 3px rgba(255,255,255,.7);animation-delay:1.2s}
+@keyframes blink{50%{opacity:.3}}
+header{display:flex;justify-content:center;padding:18px 0 0}header img{width:120px;filter:drop-shadow(0 0 8px var(--red)) drop-shadow(0 0 22px rgba(255,20,20,.6))}
+.hero{display:grid;grid-template-columns:1.4fr 1fr;gap:20px;align-items:center;padding:14px 0 30px}
+h1 img{display:block;max-width:100%;filter:drop-shadow(0 0 7px var(--red)) drop-shadow(0 0 24px rgba(255,20,20,.55))}h1 img:first-child{width:74%}h1 img+img{width:100%;margin-top:6px}
+.hero p{font-size:20px;margin-top:22px;max-width:28em}
+.mari{display:block;margin:0 auto;height:min(620px,120vw);filter:drop-shadow(0 0 18px rgba(255,20,20,.55))}
+.plugs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}
+article{border:1px solid var(--red);border-radius:10px;padding:16px;box-shadow:0 0 18px rgba(255,20,20,.4);background:#0e0c0d;display:flex;flex-direction:column;gap:12px}
+article h3 img{height:52px;max-width:100%;filter:drop-shadow(0 0 6px var(--red))}
+.shot{width:100%;height:230px;object-fit:cover;object-position:top;border-radius:6px;border:1px solid #262322}
+article p{flex:1;font-size:15px}
+.btn{display:block;text-align:center;border:2px solid var(--red);border-radius:6px;padding:11px;font-weight:700;color:#fff;text-decoration:none;background:var(--red);box-shadow:0 0 14px rgba(255,20,20,.6)}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.off{background:none;border-color:#4a4542;color:#9b9791;box-shadow:none}
+section.how{margin:44px 0;border-top:1px solid rgba(255,20,20,.35);padding-top:24px}h2{font-size:24px;margin-bottom:12px}
+ol{padding-left:22px}li{margin:8px 0}code{display:inline-block;background:#191617;border-radius:4px;padding:4px 8px;font-size:13px;word-break:break-all}
+.small,footer{color:#9b9791;font-size:14px}footer{padding:20px 0 40px;text-align:center}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+@media (max-width:760px){.hero,.plugs{grid-template-columns:1fr}.mari{height:460px}}
+@media (prefers-reduced-motion:reduce){.lights i{animation:none}}
+</style></head><body>
+<div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<main>
+<header><img src="kickdoor-emblem.png" alt="Kick Door"></header>
+<div class="hero"><div><h1 aria-label="Merry Christmas"><img src="merry.svg" alt=""><img src="xmas.svg" alt=""></h1>
+<p>A gift from Mari The Menace and Kick Door: three vocal plug-ins. Kick the door in, no gatekeepers.</p></div>
+<img class="mari" src="mari-santa.png" alt="Cartoon of Mari in a Santa hat"></div>
+<div class="plugs"><article><h3><img src="t-tune.svg" alt="Kick Tune"></h3><img class="shot" src="kick-tune.png" alt="The Kick Tune window"><p>Tune you can record through, with noise, comp, vocal and doubler in one window.</p>
+<a class="btn" href="Kick-Tune-Mac.zip" download>Download for Mac</a><span class="btn off">Windows: coming soon</span></article><article><h3><img src="t-delay.svg" alt="Kick Delay"></h3><img class="shot" src="kick-delay.png" alt="The Kick Delay window"><p>Echoes locked to your beat that duck while you rap. Hold THROW on one word.</p>
+<a class="btn" href="Kick-Delay-Mac.zip" download>Download for Mac</a><span class="btn off">Windows: coming soon</span></article><article><h3><img src="t-verb.svg" alt="Kick Verb"></h3><img class="shot" src="kick-verb.png" alt="The Kick Verb window"><p>Plate, room and hall that stay out of the way of your words.</p>
+<a class="btn" href="Kick-Verb-Mac.zip" download>Download for Mac</a><span class="btn off">Windows: coming soon</span></article></div>
+<section class="how"><h2>How to install on Mac</h2><ol>
+<li>Unzip the download and drag the plug-in into <code>~/Library/Audio/Plug-Ins/VST3</code></li>
+<li>Open Terminal, run this with the plug-in's name, then press Return:<br><code>xattr -dr com.apple.quarantine ~/"Library/Audio/Plug-Ins/VST3/Kick Tune.vst3"</code></li>
+<li>Quit and reopen your music software, then search for Kick.</li></ol>
+<p class="small">VST3 for Apple Silicon Macs (M1 and newer) on macOS 12 or newer. The Windows version is not ready yet.</p></section>
+<footer>Kick Door Entertainment</footer>
+</main>
+<canvas id="snow" aria-hidden="true"></canvas>
+<script>
+(()=>{const c=document.getElementById("snow"),g=c.getContext("2d");let f=[];
+const size=()=>{c.width=innerWidth;c.height=innerHeight;f=Array.from({length:Math.min(160,innerWidth/7)},()=>({x:Math.random()*c.width,y:Math.random()*c.height,r:1+Math.random()*2.5,v:.4+Math.random()}))};
+const draw=t=>{g.clearRect(0,0,c.width,c.height);g.fillStyle="rgba(255,255,255,.75)";for(const p of f){p.y=(p.y+p.v)%c.height;const x=p.x+Math.sin(t/1200+p.r*3)*14;g.beginPath();g.arc(x,p.y,p.r,0,7);g.fill()}};
+addEventListener("resize",size);size();draw(0);
+if(!matchMedia("(prefers-reduced-motion: reduce)").matches){const loop=t=>{draw(t);requestAnimationFrame(loop)};requestAnimationFrame(loop)}})();
+</script></body></html>
